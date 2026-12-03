@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Industry-focused technology training, hands-on projects and career mentoring from EmbededBytez Tech.">
+  <title>EmbededBytez Tech | Empowering Tech Innovations Through Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a2342;
+      --primary-light: #123b68;
+      --secondary: #ff8f00;
+      --light: #f7f9fc;
+      --white: #fff;
+      --text: #333;
+      --muted: #667085;
+      --shadow: 0 8px 24px rgba(10, 35, 66, .09);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { font-family: "Poppins", sans-serif; background: var(--light); color: var(--text); line-height: 1.7; }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; }
+    .container { width: min(1120px, 84%); margin-inline: auto; }
+    nav {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; padding: 14px 8%;
+      background: var(--primary); box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    }
+    .logo { color: var(--white); font-size: 1.65rem; font-weight: 700; white-space: nowrap; }
+    .logo span { color: var(--secondary); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--white); text-decoration: none; font-size: .93rem; }
+    .nav-links a:hover { color: #ffc36b; }
+    .hero {
+      padding: 100px 8%; text-align: center; color: var(--white);
+      background: linear-gradient(135deg, var(--primary), #003f88);
+    }
+    .hero h1 { max-width: 900px; margin: 0 auto 18px; font-size: clamp(2rem, 5vw, 3.15rem); line-height: 1.2; }
+    .hero p { max-width: 850px; margin: auto; font-size: 1.05rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 26px; padding: 13px 27px; border: 0; border-radius: 999px;
+      background: var(--secondary); color: var(--white); font: inherit; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    section { padding: 76px 0; }
+    .section-title { margin-bottom: 36px; color: var(--primary); text-align: center; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+    .about { max-width: 900px; margin: auto; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 22px; }
+    .card, .program-card, .step {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .card { padding: 25px; }
+    .card h3, .program-card h3 { color: var(--primary); margin-bottom: 9px; }
+    .program-card {
+      display: flex; flex-direction: column; align-items: flex-start; min-height: 220px;
+      padding: 26px; border-left: 5px solid var(--secondary);
+    }
+    .program-card p { color: var(--muted); font-size: .94rem; }
+    .program-card .card-action { margin-top: auto; padding-top: 18px; }
+    .text-link { border: 0; background: transparent; color: #a95600; font: inherit; font-weight: 600; cursor: pointer; }
+    .text-link:hover { text-decoration: underline; }
+    .program-card.is-featured { outline: 2px solid rgba(255,143,0,.18); }
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; }
+    .step { padding: 20px; text-align: center; font-weight: 500; }
+    .contact { background: var(--primary); color: var(--white); text-align: center; }
+    .contact .section-title { color: var(--white); }
+    footer { padding: 20px; background: #081827; color: var(--white); text-align: center; font-size: .9rem; }
+    .whatsapp {
+      position: fixed; right: 20px; bottom: 20px; z-index: 15; padding: 12px 18px;
+      border-radius: 40px; background: #25d366; color: white; text-decoration: none; font-weight: 600;
+      box-shadow: 0 5px 18px rgba(0,0,0,.18);
+    }
+
+    /* Course details dialog */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: none; align-items: center;
+      justify-content: center; padding: 22px; background: rgba(4, 17, 33, .72);
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .course-modal {
+      width: min(960px, 100%); max-height: min(90vh, 900px); overflow: hidden;
+      display: flex; flex-direction: column; background: var(--white); border-radius: 18px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+    .modal-header {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+      padding: 25px 28px; color: var(--white); background: linear-gradient(120deg, var(--primary), var(--primary-light));
+    }
+    .modal-header h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); line-height: 1.3; }
+    .modal-header p { margin-top: 5px; color: #d9e5f3; font-size: .9rem; }
+    .icon-button {
+      flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%; background: transparent; color: white; font-size: 1.5rem; cursor: pointer;
+    }
+    .modal-content { overflow-y: auto; padding: 26px 28px 32px; }
+    .course-intro { margin-bottom: 26px; }
+    .course-intro h3, .curriculum-heading { color: var(--primary); margin-bottom: 10px; }
+    .course-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 25px; }
+    .fact { padding: 13px 15px; border-radius: 10px; background: #f2f6fb; }
+    .fact strong { display: block; color: var(--primary); font-size: .9rem; }
+    .fact span { color: var(--muted); font-size: .87rem; }
+    .curriculum-heading { margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 2px solid #f2a33a; }
+    details.module { margin: 10px 0; border: 1px solid #e4eaf1; border-radius: 10px; background: #fff; }
+    details.module summary {
+      padding: 14px 17px; color: var(--primary); font-weight: 600; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; gap: 12px;
+    }
+    details.module summary::-webkit-details-marker { display: none; }
+    details.module summary::after { content: "+"; color: #b76700; font-size: 1.25rem; line-height: 1; }
+    details.module[open] summary::after { content: "−"; }
+    .module-body { padding: 0 18px 16px; color: #485467; }
+    .module-body ul { padding-left: 22px; }
+    .module-body li { margin: 4px 0; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .modal-actions .btn { margin: 0; }
+    .btn-secondary { background: var(--primary); }
+    .small-note { margin-top: 12px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 760px) {
+      nav { flex-direction: column; padding: 12px 5%; gap: 8px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px 17px; }
+      .container { width: 90%; }
+      .hero { padding: 76px 6%; }
+      section { padding: 58px 0; }
+      .modal-backdrop { padding: 8px; }
+      .course-modal { max-height: 96vh; border-radius: 13px; }
+      .modal-header, .modal-content { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <div class="logo">Embeded<span>Bytez</span> Tech</div>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#programs">Programs</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Empowering Tech Innovations Through Learning</h1>
+    <p>EmbededBytez Tech helps learners and professionals master high-demand technologies through hands-on learning, real-world projects, mentoring, mock interviews, career guidance and industry-focused training.</p>
+    <a href="#contact" class="btn">Book Free Career Guidance Session</a>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About EmbededBytez Tech</h2>
+        <div class="about">
+          <p>EmbededBytez Tech is a technology training and consulting platform focused on practical learning and career transformation. Our programs are designed to bridge the gap between academic knowledge and industry expectations through hands-on implementation, assessments, mentorship and industry-standard practices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why-title">
+      <div class="container">
+        <h2 class="section-title" id="why-title">Why Choose EmbededBytez Tech?</h2>
+        <div class="grid">
+          <article class="card"><h3>Hands-On Learning</h3><p>Learn through practical implementation and project work.</p></article>
+          <article class="card"><h3>Industry Aligned Curriculum</h3><p>Training based on current technology trends and industry needs.</p></article>
+          <article class="card"><h3>Career Mentorship</h3><p>Guidance for career planning and technology selection.</p></article>
+          <article class="card"><h3>Mock Interviews</h3><p>Technical and HR interview preparation.</p></article>
+          <article class="card"><h3>Resume Building</h3><p>Create professional resumes and project portfolios.</p></article>
+          <article class="card"><h3>Affordable Training</h3><p>Premium learning experience at accessible pricing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <h2 class="section-title">Learning Journey</h2>
+        <div class="timeline">
+          <div class="step">Concept Training</div><div class="step">Hands-On Labs</div><div class="step">Projects</div>
+          <div class="step">Assessments</div><div class="step">Mock Interviews</div><div class="step">Career Readiness</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <h2 class="section-title">Featured Programs</h2>
+        <div class="grid">
+          <article class="program-card"><h3>🚀 DevOps</h3><p>Linux, Git, Jenkins, Docker, Kubernetes, Terraform, Ansible, AWS and CI/CD.</p></article>
+          <article class="program-card"><h3>📊 Data Engineering</h3><p>ETL, Data Warehousing, Data Pipelines, Cloud Integration and Analytics.</p></article>
+          <article class="program-card"><h3>🐍 Python</h3><p>Core Python, OOP, Automation, APIs and Project Development.</p></article>
+          <article class="program-card"><h3>🗄 SQL / PLSQL</h3><p>Database Design, Queries, Procedures, Functions and Performance Tuning.</p></article>
+          <article class="program-card"><h3>⚡ Informatica PowerCenter</h3><p>Mappings, Workflows, Sessions and Enterprise ETL Development.</p></article>
+          <article class="program-card is-featured">
+            <h3>☁ Informatica Cloud (IICS)</h3>
+            <p>Cloud Data Integration (CDI), Cloud Application Integration (CAI), taskflows, APIs and cloud integrations.</p>
+            <div class="card-action"><button class="text-link" type="button" data-open-course>View course content →</button></div>
+          </article>
+          <article class="program-card"><h3>📈 Power BI</h3><p>Dashboards, Reports, DAX, Data Modelling and Business Insights.</p></article>
+          <article class="program-card"><h3>🤖 Generative AI</h3><p>Prompt Engineering, LLMs, ChatGPT, Copilot, AI Automation and RAG.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact EmbededBytez Tech</h2>
+        <p><strong>Phone:</strong> +91 9611156632</p>
+        <p><strong>Email:</strong> info@embededbytez.com</p>
+        <p><strong>Website:</strong> www.embededbytez.com</p>
+        <br><p>Ready to transform your career? Connect with us today.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 EmbededBytez Tech. All Rights Reserved.</footer>
+  <a class="whatsapp" href="https://wa.me/919611156632" target="_blank" rel="noopener noreferrer" aria-label="Chat with EmbededBytez Tech on WhatsApp">WhatsApp Us</a>
+
+  <div class="modal-backdrop" id="course-modal" role="presentation" aria-hidden="true">
+    <section class="course-modal" role="dialog" aria-modal="true" aria-labelledby="course-title" aria-describedby="course-description">
+      <header class="modal-header">
+        <div>
+          <h2 id="course-title">Informatica Intelligent Cloud Services (IICS)</h2>
+          <p id="course-description">Professional Course · Cloud Data Integration (CDI) and Cloud Application Integration (CAI)</p>
+        </div>
+        <button class="icon-button" type="button" data-close-course aria-label="Close course details">×</button>
+      </header>
+      <div class="modal-content">
+        <div class="course-intro">
+          <h3>Why learn IICS?</h3>
+          <p>The course document describes IICS as a cloud-first integration platform supporting multi-cloud and hybrid environments. It covers data integration, application integration, API services, data quality and governance.</p>
+          <div class="course-facts">
+            <div class="fact"><strong>Career paths</strong><span>IICS Developer, Cloud ETL Developer, Data Engineer, Integration Specialist, Data Migration Consultant, IICS Architect / Admin</span></div>
+            <div class="fact"><strong>Prerequisites</strong><span>Basic SQL, relational database concepts, ETL basics, cloud fundamentals and CSV/XML/JSON/flat-file formats. Python or Shell is optional.</span></div>
+            <div class="fact"><strong>Two core services</strong><span>Cloud Data Integration (CDI) and Cloud Application Integration (CAI)</span></div>
+          </div>
+        </div>
+
+        <h3 class="curriculum-heading">Cloud Data Integration (CDI) — Curriculum</h3>
+        <div id="cdi-modules"></div>
+
+        <h3 class="curriculum-heading">Cloud Application Integration (CAI) — Curriculum</h3>
+        <div id="cai-modules"></div>
+
+        <div class="modal-actions">
+          <a class="btn" href="EmbededBytez-IICS-Course-Content.pdf" download>⬇ Download course PDF</a>
+          <a class="btn btn-secondary" href="#contact" data-contact-link>Contact us about this course</a>
+        </div>
+        <p class="small-note">The course outline above is based on the curriculum section beginning at printed page 7 of the supplied PDF. The download is the complete original PDF brochure.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const cdiModules = [
+      ["Module 1: ETL Concept", ["What is ETL?","Need for ETL","ETL Glossary","The ETL Process","Data Extraction and Preparation","Data Cleansing","Data Transformation","Data Load","Data Refresh Strategies","ETL Solution Options","Characteristics of ETL Tools","Types of ETL Tools","ETL Tool - selection criteria","Key tools in the market"]],
+      ["Module 2: Data Warehousing Concept", ["What is Data Warehousing?","Using Data Warehouse Information","Integrating Heterogeneous Databases","Functions of Data Warehouse Tools and Utilities","OLAP vs OLTP","Star Schema","Snowflake Schema","Schema Definition","Why Do We Need a Data Mart?","Difficulties in Data Warehouse Tuning"]],
+      ["Module 3: Informatica Cloud Overview", ["What Is ETL / Concepts / Informatica Basics","Informatica Intelligent Cloud Services (IICS) as an iPaaS solution","Informatica Cloud Terminologies","Informatica Cloud Architecture","CDI Assets","CDI Components","Lab: Navigating the IICS interface"]],
+      ["Module 4: Runtime Environments and Connections", ["Runtime Environments","Secure Agent Architecture","IICS Log Files","Connections","Connection Types","Creating Connections","Lab: Installing Secure Agent","Lab: Creating a Salesforce connection — Basic","Lab: Creating a Flat File connection","Lab: Creating an AWS Redshift / S3 connection / Athena","Lab: Creating an Oracle connection"]],
+      ["Module 5: Synchronization Task", ["Synchronization Task Overview","Synchronization Task — Definition Step","Synchronization Task — Source Step","Synchronization Task — Target Step","Synchronization Task — Data Filters Step","Synchronization Task — Field Mapping Step","Synchronization Task — Schedule Step","Activity Monitor","Lab: Creating a Synchronization Task","Lab: Using Filter, Expression and Lookup in a Synchronization Task"]],
+      ["Module 6: Cloud Mapping Designer", ["Cloud Mapping Designer Overview","Mapping Designer Terminologies","CLAIRE Transformation Recommendations","Mapping Data Preview","Field Rules","Best Practices for Creating Mappings","Data flow run order","Mapping Task","Deploy mapping updates","Components / Mapplets and taskflow"]],
+      ["Module 7: Cloud Mapping Designer — Transformations", ["Source Transformation","Target Transformation","Filter Transformation","Joiner Transformation","Expression Transformation","Lookup Transformation","Union Transformation","Mapplets","SQL Transformation","Aggregator Transformation","Normalizer Transformation","Rank Transformation","Sequence Generator Transformation","Java Transformation","Lab: Using Query in a Mapping","Lab: Using Normalizer, Aggregator, and Rank transformations in a mapping","Lab: Using Unconnected Lookup transformation in a mapping","Lab: Using Mapplet transformation in a mapping"]],
+      ["Module 8: Mapping Parameters", ["Building parameter files on S3 and using them","Parameterization use cases","Adding Parameters to a Mapping","Creating parameters","Parameter Types","Using parameter files","Parameter Best Practices","Lab: Performing Complete Parameterization","Lab: Using Parameter File in a Mapping task","Lab: Using In-Out parameters for incremental data loading"]],
+      ["Module 9: Expression Macro and Dynamic Linking", ["Expression Macro","Dynamic Linking","Lab: Using Expression Macro in a mapping","Lab: Using Dynamic Linking in a mapping"]],
+      ["Module 10: Replication Task", ["Replication Task Overview","Replication Task Features","Replication Task: Source and Target Options","Other Replication Task Options","Resetting the Target Table","Generating Non-Unique Index","Lab: Create a Replication Task"]],
+      ["Module 11: Masking Task", ["Masking Task Overview","Masking Task: Source and Target Options","Data Subset: Row Limits and Data Filters","Field Masking Rules","Masking Rule Types","Refresh Masking Task metadata","Reset a Masking Task","Masking Best Practices","Lab: Create Masking task"]],
+      ["Module 12: Mass Ingestion Task", ["Mass Ingestion Task Overview","Functionalities","Configuring a Mass Ingestion Task","Creating a Mass Ingestion Task"]],
+      ["Module 13: Taskflows", ["Taskflow overview","Linear Taskflows","File Listener Enhancements","Taskflow Steps","Taskflow Templates","Using REST APIs","Invoke a Taskflow through a File Listener","Lab: Passing in-out parameters in a Taskflow","Lab: Invoking a Taskflow through a File Listener"]],
+      ["Module 14: Hierarchical Connectivity", ["Web Service transformation","REST V2 Connector","Hierarchical Schemas","Hierarchy Parser Transformation","Hierarchy Builder Transformation","Lab: Creating a mapping using a REST V2 connector","Lab: Using Web Services transformation in a mapping","Lab: Using Hierarchy Parser and Hierarchy Builder Transformation"]],
+      ["Module 15: Intelligent Structure Model", ["Intelligent Structure Model","Intelligent Structure Discovery Process","Intelligent Structure Example","Refining a Discovered Structure","Editing an Intelligent Structure Model","Using intelligent structure models in Structure Parser transformation","Lab: Creating an Intelligent Structure Model","Lab: Using Structure Parser transformation in a mapping"]],
+      ["Module 16: Advanced Task Settings and Performance Tuning", ["Primary Key Chunking","Lookup SQL Override","Partitions Overview","Types of Partitions","Partitioning Rules and Guidelines","Pushdown optimization overview","Types of pushdown optimization","Cross-schema pushdown optimization","Pushdown optimization user-defined parameters","Pushdown compatible connections","Secure agent groups","Secure agent groups with multiple agents","Shared secure agent groups","DTM performance properties"]],
+      ["Module 17: Exception Handling", ["Types of exceptions","User-defined exceptions","Non-fatal exceptions","Default Field Value Setting","Row Error Logging","Error handling settings","Fatal exceptions","Bad files or Reject files","Lab: Creating a mapping to handle non-fatal errors"]],
+      ["Module 18: Administration", ["Licenses","Administrator Service","User Roles (System-defined Roles and Custom Roles)","Creating a User","User Groups","Permissions","Object-Level Permissions","Organization Hierarchy","Sub-Organization","Importing and Exporting Assets","Asset Dependency","Add-on Bundles","Lab: Configure Administrative settings for your Informatica Cloud org"]],
+      ["Module 19: Automating and Monitoring Tasks", ["Schedules","Schedule Repeat Frequency","Schedule Blackout Period","Schedule Export","Monitoring tasks","Email Notifications","Event Monitoring","Lab: Creating a schedule"]],
+      ["Module 20: Discovery IQ", ["Discuss Informatica Discovery IQ","List the features of Discovery IQ","Exploring Discovery IQ feature"]]
+    ];
+
+    const caiModules = [
+      ["Module 1: Overview of Cloud Application Integration", ["IICS Platform","Cloud Application Integration","Significance of Cloud Integration","CAI Features","CAI Assets","CAI Components"]],
+      ["Module 2: Understanding the Basics — Process Designer", ["Processes","Process Designer","Process Steps","Process Execution","Lab: Create a basic process to display user input"]],
+      ["Module 3: Working with Assets", ["CAI assets","Process Objects","Connectors","Service Connectors","Connections","File Connection","Demo: Create Amazon S3 Connection"]],
+      ["Module 4: Adding Web Services to a Process", ["REST-based Service Connectors","Synchronous and Asynchronous Web Service Call Processes"]],
+      ["Module 5: Fault Handling", ["Fault handling","Significance of fault handling","Fault handling techniques","Fault Triggers and methods to return a fault from a process","Lab: Handling Sub-process Failures","Lab: Handling Credential Failures"]],
+      ["Module 6: Introduction to Guides Designer", ["Salesforce Managed Package","Guides Designer","Guides Designer Steps","Lab: Create and run a simple guide"]],
+      ["Module 8: CAI and CDI Integration", ["Overview of IICS","Creating connections","Lab: Create a Flat File connection","Overview of Mapping Designer","Lab: Create a basic mapping using the flat file connection","Invoke a mapping in CAI","Lab: Invoke a mapping in CAI"]]
+    ];
+
+    const modal = document.getElementById("course-modal");
+    const openButton = document.querySelector("[data-open-course]");
+    const closeButton = document.querySelector("[data-close-course]");
+    let lastFocusedElement = null;
+
+    function renderModules(targetId, modules) {
+      const target = document.getElementById(targetId);
+      const fragment = document.createDocumentFragment();
+      modules.forEach(([title, topics], index) => {
+        const details = document.createElement("details");
+        details.className = "module";
+        if (index === 0) details.open = true;
+        const summary = document.createElement("summary");
+        summary.textContent = title;
+        const body = document.createElement("div");
+        body.className = "module-body";
+        const list = document.createElement("ul");
+        topics.forEach(topic => {
+          const item = document.createElement("li");
+          item.textContent = topic;
+          list.appendChild(item);
+        });
+        body.appendChild(list);
+        details.append(summary, body);
+        fragment.appendChild(details);
+      });
+      target.appendChild(fragment);
+    }
+
+    renderModules("cdi-modules", cdiModules);
+    renderModules("cai-modules", caiModules);
+
+    function openModal() {
+      lastFocusedElement = document.activeElement;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      closeButton.focus();
+    }
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    openButton.addEventListener("click", openModal);
+    closeButton.addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+    document.querySelector("[data-contact-link]").addEventListener("click", closeModal);
+  </script>
+</body>
+</html>
